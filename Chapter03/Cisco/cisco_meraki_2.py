@@ -5,6 +5,6 @@ import pprint
 myheaders={'X-Cisco-Meraki-API-Key': ''}
 orgId = ''
 url = 'https://dashboard.meraki.com/api/v0/organizations/' + orgId + '/networks'
-response = requests.get(url, headers=myheaders, verify=False)
+response = requests.get(url, headers=myheaders)
 pprint.pprint(response.json())
 

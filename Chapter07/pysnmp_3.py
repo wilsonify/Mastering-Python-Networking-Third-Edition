@@ -39,7 +39,7 @@ def snmp_query(host, community, oid):
                 return(str(val))
 
 result = {}
-result['Time'] = datetime.datetime.utcnow().isoformat()
+result['Time'] = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat()
 result['hostname'] = snmp_query(host, community, system_name)
 result['Gig0-0_In_Octet'] = snmp_query(host, community, gig0_0_in_oct)
 result['Gig0-0_In_uPackets'] = snmp_query(host, community, gig0_0_in_uPackets)

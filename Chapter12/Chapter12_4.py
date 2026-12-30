@@ -4,6 +4,7 @@ from datetime import datetime
 import argparse
 import json
 import logging
+import os
 from pprint import pprint
 
 # parse options
@@ -20,7 +21,9 @@ logging.basicConfig(filename='elastic_query.log', level=logging.INFO)
 
 
 # load elastic index and query body information
-query_file = args.query
+query_file = os.path.realpath(args.query)
+if os.path.commonpath([os.getcwd(), query_file]) != os.getcwd():
+    raise SystemExit("Query file must be inside the current directory")
 with open(query_file) as f:
     query_body = json.loads(f.read())
 

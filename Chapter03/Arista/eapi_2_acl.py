@@ -25,6 +25,7 @@ import jsonrpclib
 import os
 import sys
 import subprocess
+import tempfile
 
 import ssl
 ssl._create_default_https_context = ssl._create_unverified_context
@@ -53,7 +54,8 @@ def main():
    args = parser.parse_args()
 
    aclName = args.acl
-   tmpfile = "/tmp/AclEditor-%s" % aclName
+   tmpHandle, tmpfile = tempfile.mkstemp(prefix="AclEditor-")
+   os.close(tmpHandle)
    apiEndpoints = getEndpoints(args.switches, args.https,
                                args.username, args.password)
    prepopulateAclFile(tmpfile, aclName, apiEndpoints)
